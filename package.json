@@ -38,7 +38,7 @@
     "release:publish": "changeset publish"
   },
   "dependencies": {
-    "chokidar": "^3.6.0",
+    "chokidar": "^6.0.0",
     "p-map": "^7.1.1",
     "picocolors": "^1.1.1",
     "tinyglobby": "^0.2.17"
