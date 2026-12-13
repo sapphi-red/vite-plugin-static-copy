@@ -65,7 +65,7 @@
   "engines": {
     "node": "^22.0.0 || >=24.0.0"
   },
-  "packageManager": "pnpm@11.29.1",
+  "packageManager": "pnpm@12.29.0",
   "compatiblePackages": {
     "schemaVersion": 1,
     "rollup": {
