@@ -122,6 +122,15 @@ export type Target = {
    * @default true
    */
   overwrite?: boolean | 'error'
+  /**
+   * Whether to skip this target instead of failing when `src` matches no file.
+   *
+   * When true, the target copies nothing while it matches no file, and the
+   * other targets are still copied. Unlike `silent`, it applies to this
+   * target only and keeps the console output.
+   * @default false
+   */
+  noErrorOnMissing?: boolean
 }
 
 export type ViteStaticCopyOptions = {
