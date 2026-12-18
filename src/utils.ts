@@ -215,7 +215,16 @@ export const collectCopyTargets = async (root: string, targets: Target[], silent
   const copyTargets: SimpleTarget[] = []
 
   for (const target of targets) {
-    const { src, dest, rename, transform, preserveTimestamps, dereference, overwrite } = target
+    const {
+      src,
+      dest,
+      rename,
+      transform,
+      preserveTimestamps,
+      dereference,
+      overwrite,
+      noErrorOnMissing,
+    } = target
 
     const matchedPaths = await glob(src, {
       onlyFiles: true,
@@ -224,7 +233,7 @@ export const collectCopyTargets = async (root: string, targets: Target[], silent
       cwd: root,
     })
 
-    if (matchedPaths.length === 0 && !silent) {
+    if (matchedPaths.length === 0 && !silent && !noErrorOnMissing) {
       throw new Error(`No file was found to copy on ${String(src)} src.`)
     }
     for (const matchedPath of matchedPaths) {

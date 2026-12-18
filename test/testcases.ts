@@ -304,4 +304,16 @@ export const testcases: Record<string, Testcase[]> = {
       dest: '/fixture/foo.txt',
     },
   ],
+  'vite.no-error-on-missing.config.ts': [
+    {
+      name: 'copy next to a target that matches no file',
+      src: './foo.txt',
+      dest: '/fixture1/foo.txt',
+    },
+    {
+      name: 'nothing for a target that matches no file',
+      src: null,
+      dest: '/missing/does-not-exist.txt',
+    },
+  ],
 }

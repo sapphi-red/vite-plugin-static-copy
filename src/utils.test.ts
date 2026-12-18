@@ -107,6 +107,28 @@ describe('collectCopyTargets', () => {
       `)
   })
 
+  collectTest('throws when a target matches no file', async ({ tmpDir }) => {
+    await expect(
+      collectCopyTargets(tmpDir, [{ src: 'missing/*', dest: 'out' }], false),
+    ).rejects.toThrow('No file was found to copy on missing/* src.')
+  })
+
+  collectTest(
+    'noErrorOnMissing skips a target that matches no file and keeps the others',
+    async ({ tmpDir }) => {
+      const targets = await collectCopyTargets(
+        tmpDir,
+        [
+          { src: 'missing/*', dest: 'out', noErrorOnMissing: true },
+          { src: 'foo.txt', dest: 'out' },
+        ],
+        false,
+      )
+      const srcs = targets.map((t) => path.relative(process.cwd(), t.src).replaceAll('\\', '/'))
+      expect(srcs).toStrictEqual(['foo.txt'])
+    },
+  )
+
   collectTest('negated glob patterns with directory expansion', async ({ tmpDir }) => {
     const targets = await collectCopyTargets(
       tmpDir,
