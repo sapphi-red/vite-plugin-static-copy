@@ -45,18 +45,18 @@
   },
   "devDependencies": {
     "@changesets/changelog-github": "^2.0.1",
-    "@changesets/cli": "^3.1.0",
+    "@changesets/cli": "^3.2.0",
     "@polka/url": "^1.0.0-next.29",
     "@types/node": "^22.20.8",
     "@types/throttle-debounce": "^5.0.2",
     "mrmime": "^2.0.1",
-    "oxfmt": "^0.82.0",
-    "oxlint": "^1.97.0",
-    "oxlint-tsgolint": "^7.0.2009",
+    "oxfmt": "^0.85.0",
+    "oxlint": "^1.100.0",
+    "oxlint-tsgolint": "^7.1.2000",
     "throttle-debounce": "^5.0.2",
-    "tsdown": "^0.23.10",
-    "typescript": "^7.0.2",
-    "vite": "^8.4.2",
+    "tsdown": "^0.23.13",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
     "vitest": "^4.1.12"
   },
   "peerDependencies": {
@@ -65,7 +65,7 @@
   "engines": {
     "node": "^22.0.0 || >=24.0.0"
   },
-  "packageManager": "pnpm@12.29.0",
+  "packageManager": "pnpm@12.31.0",
   "compatiblePackages": {
     "schemaVersion": 1,
     "rollup": {
